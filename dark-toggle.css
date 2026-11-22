@@ -1,0 +1,63 @@
+:root {
+    --colour-primary: #62306d;
+    --colour-secondary: #f7ec7d;
+    --toggle-size: clamp(20px, 36vw, 600px);
+}
+
+body, #outer, #circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body {
+    height: 100vh;
+    margin: 0;
+
+    background: var(--colour-primary);
+}
+
+#outer {
+    justify-content: start;
+    
+    width: var(--toggle-size);
+    height: calc(var(--toggle-size) / 2.5);
+
+    border-radius: calc(var(--toggle-size) / 4);
+    background: var(--colour-secondary);
+}
+
+#circle {
+    margin-left: calc(var(--toggle-size) / 14);
+
+    width: calc(var(--toggle-size) / 3.5);
+    height: calc(var(--toggle-size) / 3.5);
+
+    border-radius: 100%;
+    background: var(--colour-primary);
+}
+
+#moon {
+    position: relative;
+    
+    width: calc(var(--toggle-size) / 6);
+    height: calc(var(--toggle-size) / 6);
+
+    border-radius: 100%;
+    background: var(--colour-secondary);
+
+    
+    &::after {
+        position: absolute;
+        content: '';
+
+        top: calc(var(--toggle-size) / -25);
+        left: calc(var(--toggle-size) / 25);
+
+        width: calc(var(--toggle-size) / 6.2);
+        height: calc(var(--toggle-size) / 6);
+
+        border-radius: 100%;
+        background: var(--colour-primary);
+    }
+}
